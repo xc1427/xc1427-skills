@@ -21,7 +21,7 @@ Each skill lives in `skills/<skill-name>/`. Its `SKILL.md` is the entry point an
 | [cx1-sub-sol62](skills/cx1-sub-sol62/SKILL.md) | Delegate the assigned task to a GPT-6.2 Sol subagent. | Explicit only |
 | [cx1-sub-terra61](skills/cx1-sub-terra61/SKILL.md) | Delegate the assigned task to a GPT-6.1 Terra subagent. | Explicit only |
 | [cx1-tibo-post](skills/cx1-tibo-post/SKILL.md) | Summarize substantive X posts by Tibo Sottiaux from today and the two preceding days. | Automatic |
-| [cx1-to-recipe](skills/cx1-to-recipe/SKILL.md) | Group cooking diary photos by dish and preview or write recipe records to a Yuque data table. | Automatic |
+| [cx1-to-recipe](skills/cx1-to-recipe/SKILL.md) | Group cooking diary photos by dish and write recipe records to Yuque by default. Preview on request. | Automatic |
 | [cx1-yuque](skills/cx1-yuque/SKILL.md) | Work with Yuque documents, attachments, spreadsheets, and data tables through a standalone CLI with session checks and write verification. | Automatic |
 
 ## Install
