@@ -42,6 +42,8 @@ yq comment create DOC_URL --body '评论内容'
 
 `note-content.json` 为 `{source,html,abstract,status?}`，保留富内容时同时生成一致的三种表示；`--body-file` 为纯文本替换。小记 `--expected-sha256` 来自 `note get` 的 content 哈希。小记分页使用公网已验证的 offset（公开 spec 的 page 实测不推进）；`--page` 会换算为 offset。`--via web` 为兼容参数；所有操作都固定使用 Web。
 
+长篇小记不要把完整正文同时作为摘要：`note create --body-file` 当前会将全文写入 `abstract`，约 1.5 万字符的教程实测返回 422。先回读确认未创建，再使用已确认的 `api web POST /api/modules/note/notes/NoteController/create --input FILE`，把完整 Lake 正文放在 `source`、对应显示内容放在 `html`、简短摘要放在 `abstract`；另带 `status:0`、`save_type:"user"`、`real_save_type:4`、`sync_dynamic_data:false`、真实的 `has_image/has_attachment/has_bookmark` 和 `word_count`。本次同一完整正文配简短摘要已成功保存；具体长度上限尚未确定。原始写入后必须用返回 ID 执行 `note get` 核对正文，富格式还要检查 Chrome 渲染。已有小记的长文更新同样使用结构化输入，避免 `--body-file` 再把全文写入摘要。
+
 `--all` 最多 100 页，重复页直接报错。没有明确 has_more 的接口保守返回下一页提示，完整读取会多读一个空页。小记链接解析找到即停，最多扫描 2000 项，超出需数字 ID。
 
 ## 批处理

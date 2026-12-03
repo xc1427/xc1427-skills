@@ -292,7 +292,14 @@ Lake 通过三种机制实现内联样式。
 { "id": "i001", "src": "https://example.com/photo.png", "width": 600, "height": 400, "status": "done" }
 ```
 
-`src` 是必需字段。图片是内联卡片，放在 `<p>` 内部。
+`src` 是必需字段。图片是内联卡片，放在 `<p>` 内部。公网原生图片卡片的 `value` 使用 `data:` 前缀再接 URI 编码的 JSON：
+
+```js
+const encoded = 'data:' + encodeURIComponent(JSON.stringify(value));
+// <p><card type="inline" name="image" value="ENCODED_WITH_DATA_PREFIX"></card></p>
+```
+
+2026-10-28 实测：省略 `data:` 时，Lake 可保存并回读，但阅读页不显示图片；补上前缀后图片正常加载。新增图片应采用上述原生格式，并在浏览器确认图片实际加载，不能仅以正文回读成功判断嵌入成功。
 
 #### 数学公式 math（inline）
 

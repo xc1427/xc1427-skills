@@ -161,11 +161,8 @@ export async function saveDoc(r, d, payload) {
       hash(published) !== hash(bodyOf(now)) ||
       (draft != null &&
         draft !== published &&
-        !(
-          edit.draft_version === 0 &&
-          draft === "" &&
-          edit.format !== "lake"
-        )) ||
+        // 原生导入的 Lake 文档也可能以版本 0、空正文表示尚无草稿。
+        !(edit.draft_version === 0 && draft === "")) ||
       (edit.title_draft && edit.title_draft !== edit.title)
     )
       fail(

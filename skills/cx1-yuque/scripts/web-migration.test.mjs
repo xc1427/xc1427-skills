@@ -97,6 +97,29 @@ test("unpublished draft blocks body overwrite before mutation", async () => {
   );
   assert.equal(writes, 0);
 });
+test("imported Lake with empty version-zero draft can save; later empty draft remains protected", async () => {
+  for (const version of [0, 1]) {
+    let stored = doc.body_lake;
+    let writes = 0;
+    const imported = { ...doc, draft_version: version };
+    const r = runtime((url, init, body) => {
+      if (init.method === "GET")
+        return ok({ ...imported, body_asl: stored, body_draft_asl: "" });
+      writes++;
+      if (url.pathname.endsWith("/content")) stored = body.body_asl;
+      return ok({ id: doc.id });
+    });
+    r.doc = async () => ({ ...imported, body_lake: stored });
+    if (version === 0) {
+      const after = await saveDoc(r, imported, { format: "lake", body: "<p>new</p>" });
+      assert.equal(after.body_lake, "<p>new</p>");
+      assert.equal(writes, 2);
+    } else {
+      await assert.rejects(saveDoc(r, imported, { format: "lake", body: "<p>new</p>" }), { code: "CONFLICT" });
+      assert.equal(writes, 0);
+    }
+  }
+});
 test("successful draft save followed by rejected publish reports partial without replay", async () => {
   const writes = [];
   const r = runtime((url, init) => {

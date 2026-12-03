@@ -22,4 +22,6 @@ yq doc update DOC_URL --format lake --body-file updated.lake --expected-sha256 H
 
 CLI 接收 `--format lake --body-file FILE`，内部发送 Web API `body_asl` 并发布。`doc update` 是全量替换；CLI 会在写前再次读取并比较原文/updated_at/draft_version，并拒绝覆盖未发布草稿，但检查与写入之间仍有竞态窗口。协作正在编辑时应先协调。
 
+原生导入的 Lake 文档可能返回 `draft_version: 0` 与空的 `body_draft_asl`，表示尚无草稿；此状态允许保存。非空且不同于已发布正文的草稿、版本大于 0 的空草稿、以及不同的草稿标题仍会阻止写入。
+
 卡片先识别原编码是否含 `data:` 前缀，解码后只修改目标字段，再按原约定编码。未知卡片保持不动。追加普通 Lake 块用 `doc append --format lake --body-file FILE`。不要用 Markdown 回读结果覆盖已有分栏、附件、表格或画板。
