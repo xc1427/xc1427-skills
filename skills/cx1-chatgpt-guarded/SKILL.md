@@ -119,9 +119,9 @@ After installation:
 4. With a correctly configured ChatGPT process already running, open ChatGPT Guarded
    and confirm the original ChatGPT PID does not change and no second ChatGPT process
    appears.
-5. On the next safe cold start, verify ChatGPT's launch command includes `--proxy-server`,
-   the generated `node_repl` command points to the installed wrapper, and time an in-app
-   Browser navigation.
+5. On the next safe cold start, verify ChatGPT's launch command includes `--proxy-server`
+   and the generated `node_repl` command points to the installed wrapper. Run the
+   browser checks below in Guarded mode.
 6. Verify a standalone bundled-Node `fetch()` reaches a proxy-required HTTPS endpoint
    with the wrapper's environment, while localhost remains covered by `NO_PROXY`.
 7. Open ChatGPT Guarded and confirm `launcher.log` contains one session from
@@ -130,8 +130,28 @@ After installation:
    the user to enable System Proxy and check for updates, then suppresses the same reminder
    until Sparkle records a newer successful check.
 
+## Browser checks
+
+Test both stable Chrome and the in-app Browser (IAB) through the actual browser
+control tools. A fast navigation can still be followed by a 30-second read stall.
+
+1. Verify the active browser helper's proxy settings for each mode. A helper started
+   before a configuration refresh can retain the previous settings. Match its PID
+   with the wrapper log and check only the relevant proxy variables. Never print
+   the full process environment.
+2. In each browser, open a fresh test tab on the same public HTTPS page. Time
+   connection, tab creation, navigation and the **first page-content read** separately.
+   Use a DOM or accessibility snapshot and confirm expected body text or a link.
+   A URL, title, successful navigation or standalone fetch cannot establish read speed.
+3. Repeat once in the same session to measure warm performance. Close only test tabs.
+   Report one row per mode, browser and run with each timing, total time through
+   the first verified read, and any failure or timeout. Keep first and warm runs separate.
+
 ## Retirement
 
-Reassess after major ChatGPT updates. Remove the launcher when the native helper honors
-the macOS system proxy directly or Browser navigation remains fast without this override.
-Do not treat historical timings as current evidence.
+When reassessing Guarded, run the browser checks with and without Guarded on the
+same app build, network and system proxy settings, using the same page and operations.
+Only recommend retirement if both browsers reliably read the expected content
+without Guarded, with comparable read and total times on first and warm runs.
+If either browser is unavailable, a mode is unverified or a read stalls, keep
+Guarded and its shortcuts in place and report the gap. Use current measurements.
